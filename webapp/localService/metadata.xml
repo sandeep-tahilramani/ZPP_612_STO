@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZMM_R612_MTS_STOCK_TRANSFER_SRV" xml:lang="en" sap:schema-version="1"
+			xmlns="http://schemas.microsoft.com/ado/2008/09/edm"><Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+			<EntityType Name="Output" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/><PropertyRef Name="WERKS"/><PropertyRef Name="CHARG"/><PropertyRef Name="LGORT"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false"
+					sap:updatable="false"/><Property Name="CHARG" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Batch" sap:creatable="false"
+					sap:updatable="false" sap:filterable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Stor. location" sap:creatable="false"
+					sap:updatable="false" sap:filterable="false"/><Property Name="ERSDA" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:unicode="false"
+					sap:label="Created On" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="HSDAT" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:unicode="false"
+					sap:label="Date of Manuf." sap:creatable="false" sap:updatable="false" sap:sortable="false"/><Property Name="VFDAT" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:unicode="false" sap:label="SLED/BBD"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CINSM" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unicode="false" sap:label="Quality Insp."
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CLABS" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unicode="false" sap:label="Unrestricted"
+					sap:creatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="CSPEM" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3" sap:unicode="false" sap:label="Blocked"
+					sap:creatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MOVE_RES" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Reason for Mvmt"
+					sap:creatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MBLNR_UR" Type="Edm.String" Nullable="false" MaxLength="14" sap:unicode="false" sap:label="MatDoc/Year"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="ERROR_MSG" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Error MSG" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="MAKTX" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Material Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<EntityType Name="MATNR_VH" sap:content-version="1">
+				<Key><PropertyRef Name="MATNR"/></Key><Property Name="MATNR" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Material" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MTART" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Material type" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MATKL" Type="Edm.String" Nullable="false" MaxLength="9" sap:unicode="false" sap:label="Material Group" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="MAKTX" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Description" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="WERKS_VH" sap:content-version="1">
+				<Key><PropertyRef Name="WERKS"/></Key><Property Name="WERKS" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Plant" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/><Property Name="NAME1" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Name 1" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false"/></EntityType>
+			<EntityType Name="MOVERES_VH" sap:content-version="1">
+				<Key><PropertyRef Name="GRUND"/></Key><Property Name="GRUND" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Reason for Mvmt"
+					sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/><Property Name="GRTXT" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Reason" sap:creatable="false"
+					sap:updatable="false" sap:sortable="false" sap:filterable="false"/></EntityType>
+			<ComplexType Name="OutputWithDocNum"><Property Name="MATNR" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="WERKS" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="CHARG" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="LGORT" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="CINSM" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+				sap:sortable="false" sap:filterable="false"/><Property Name="CLABS" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+				sap:sortable="false" sap:filterable="false"/><Property Name="CSPEM" Type="Edm.Decimal" Nullable="false" Precision="31" Scale="0" sap:creatable="false" sap:updatable="false"
+				sap:sortable="false" sap:filterable="false"/><Property Name="MOVE_RES" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="MBLNR_UR" Type="Edm.String" Nullable="false" sap:label="MatDoc/Year" sap:creatable="false" sap:updatable="false"
+				sap:sortable="false" sap:filterable="false"/><Property Name="ERROR_MSG" Type="Edm.String" Nullable="false" sap:creatable="false" sap:updatable="false" sap:sortable="false"
+				sap:filterable="false"/><Property Name="RESP_CAT" Type="Edm.String" Nullable="false" sap:label="Response Type" sap:creatable="false" sap:updatable="false"
+				sap:sortable="false" sap:filterable="false"/></ComplexType>
+			<EntityContainer Name="ZMM_R612_MTS_STOCK_TRANSFER_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="OutputSet" EntityType="ZMM_R612_MTS_STOCK_TRANSFER_SRV.Output" sap:creatable="false" sap:deletable="false"
+				sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="MATNR_VHSet" EntityType="ZMM_R612_MTS_STOCK_TRANSFER_SRV.MATNR_VH" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="WERKS_VHSet" EntityType="ZMM_R612_MTS_STOCK_TRANSFER_SRV.WERKS_VH" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/><EntitySet Name="MOVERES_VHSet" EntityType="ZMM_R612_MTS_STOCK_TRANSFER_SRV.MOVERES_VH" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+				<FunctionImport Name="POSTGM" ReturnType="Collection(ZMM_R612_MTS_STOCK_TRANSFER_SRV.OutputWithDocNum)" m:HttpMethod="POST"><Parameter Name="MATNR" Type="Edm.String" Mode="In"/><Parameter Name="WERKS" Type="Edm.String" Mode="In"/><Parameter Name="CHARG" Type="Edm.String" Mode="In"/><Parameter Name="LGORT" Type="Edm.String" Mode="In"/><Parameter Name="CINSM" Type="Edm.Decimal" Mode="In" Precision="31" Scale="0"/><Parameter Name="CLABS" Type="Edm.Decimal" Mode="In" Precision="31" Scale="0"/><Parameter Name="CSPEM" Type="Edm.Decimal" Mode="In" Precision="31" Scale="0"/><Parameter Name="MOVE_RES" Type="Edm.String" Mode="In"/></FunctionImport>
+			</EntityContainer><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZMM_R612_MTS_STOCK_TRANSFER_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZMM_R612_MTS_STOCK_TRANSFER_SRV/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

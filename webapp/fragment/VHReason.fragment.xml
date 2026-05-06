@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<SelectDialog id="Reason" title="Reason for MVMT" class="sapUiPopupWithPadding"
+		items="{/MOVERES_VHSet}" liveChange="_handleVHReason" confirm="_handleVHCloseReason"
+		cancel="_handleVHCloseReason">
+		<StandardListItem iconDensityAware="false" iconInset="false"
+			title="{GRUND}" description="{GRTXT}"
+			 />
+	</SelectDialog>
+</core:FragmentDefinition>

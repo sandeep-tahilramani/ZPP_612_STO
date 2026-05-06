@@ -1,0 +1,1 @@
+sap.ui.define(["com/ZPP_612_STO_TRANS_QI/controller/Home.controller"],function(o){"use strict";QUnit.module("Home Controller");QUnit.test("I should test the Home controller",function(t){var e=new o;e.onInit();t.ok(e)})});

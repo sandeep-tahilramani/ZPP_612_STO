@@ -1,0 +1,31 @@
+specVersion: "4.0"
+metadata:
+  name: com.zpp_612_sto_trans_qi
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: http://vhhobse0ci.sap.af.lan:44300
+            destination: RISE-SE0
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: 1.71.69
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: com.ZPP_612_STO_TRANS_QI
+        ui5Theme: sap_fiori_3
